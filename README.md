@@ -57,13 +57,12 @@ Run the tests and the notebooks from the repository root so that `import vit` wo
 
 ## Running the experiments in Google Colab
 
-1. Set `REPO_URL` in the first code cell of `vit.ipynb` to the address of this repository.
-2. Open `vit.ipynb` in Colab, select a GPU and run section 0.
-3. Run the quick check in section 4. It trains every experiment for one epoch, to find problems and
+1. Open `vit.ipynb` in Colab, select a GPU and run section 0.
+2. Run the quick check in section 4. It trains every experiment for one epoch, to find problems and
    estimate the time before the full runs.
-4. Run the experiments. Checkpoints and results are saved in Google Drive, in `MyDrive/vit-from-scratch`.
+3. Run the experiments. Checkpoints and results are saved in Google Drive, in `MyDrive/vit-from-scratch`.
    If Colab disconnects, run section 0 and the experiment again, and it continues from the last checkpoint.
-5. Unzip the downloaded `results.zip` inside `results/` and open `results.ipynb`.
+4. Unzip the downloaded `results.zip` inside `results/` and open `results.ipynb`.
 
 To add an experiment, copy a file in `configs/`, change its `name` and settings, and pass it to
 `run_experiment`.
