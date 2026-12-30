@@ -1,0 +1,70 @@
+{
+  "name": "experiment_2_bigger",
+  "parameters": 21342346,
+  "val_acc": 0.8836,
+  "test_acc": 0.8801,
+  "best_epoch": 188,
+  "epochs": 200,
+  "training_seconds": 7670.645201850995,
+  "device": "NVIDIA L4",
+  "class_labels": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "config": {
+    "model": {
+      "image_size": 32,
+      "patch_size": 4,
+      "in_channels": 3,
+      "num_classes": 10,
+      "embedding_dim": 384,
+      "num_layers": 12,
+      "num_heads": 6,
+      "mlp_size": 1536,
+      "msa_dropout": 0.0,
+      "mlp_dropout": 0.1
+    },
+    "data": {
+      "data_dir": "data",
+      "val_size": 5000,
+      "batch_size": 512,
+      "num_workers": 12,
+      "rand_augment": true,
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.247,
+        0.2435,
+        0.2616
+      ]
+    },
+    "train": {
+      "epochs": 200,
+      "warmup_epochs": 10,
+      "learning_rate": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.05,
+      "max_grad_norm": 1.0,
+      "mixed_precision": true,
+      "checkpoint_every": 10
+    },
+    "name": "experiment_2_bigger",
+    "pretrained": false,
+    "output_dir": "/content/drive/MyDrive/vit-from-scratch",
+    "seed": 42
+  }
+}

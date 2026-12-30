@@ -31,7 +31,26 @@ once per experiment, on the checkpoint with the best validation accuracy.
 
 ## Results
 
-The experiments have not been run yet.
+| Experiment | Parameters | Val accuracy | Test accuracy | Best epoch | Training time (NVIDIA L4) |
+|---|---|---|---|---|---|
+| 1. Small | 2.7M | 86.42% | 86.67% | 184/200 | 29 min |
+| 2. Bigger | 21.3M | 88.36% | 88.01% | 188/200 | 2h 8min |
+| 3. Pre-trained | 85.8M | 98.18% | **98.19%** | 7/8 | 42 min |
+
+- **Pre-training matters most.** The pre-trained model makes 181 mistakes on the 10,000 test images, against
+  1,199 for the best model trained from scratch, and it needs only 8 epochs.
+- **A bigger model helps a little.** With 8 times the parameters and over 4 times the training time,
+  experiment 2 is only 1.3 points better than experiment 1.
+- **The models trained from scratch overfit.** They end with 96.4% and 99.1% training accuracy, more than
+  10 points above validation. Their validation loss is lowest at epochs 85 and 62, and then rises while
+  validation accuracy still improves.
+- **Cats and dogs are the hardest classes.** Confusing one with the other is the most common mistake in
+  all three experiments.
+
+Each experiment was run once with one seed, so small differences should be read with care. Experiment 3
+also uses a bigger model and larger input images, so its advantage does not come from pre-training alone.
+
+See `results.ipynb` for the training curves and example predictions.
 
 ## Differences from the paper
 
@@ -49,7 +68,9 @@ The experiments have not been run yet.
 Requires Python 3.10 or newer.
 
 ```bash
-pip install torch torchvision matplotlib pytest jupyter
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 python -m pytest
 ```
 
